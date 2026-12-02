@@ -2052,10 +2052,7 @@ fn render_reaction_summary(
         }
         grouped.entry(emoji).or_default().push(actor);
     }
-    let mut rendered = match direction {
-        DeliveryDirection::ArmadaToTelegram => "Reactions from Armada: ".to_owned(),
-        DeliveryDirection::TelegramToArmada => "Reactions: ".to_owned(),
-    };
+    let mut rendered = "Reactions: ".to_owned();
     for (index, (emoji, mut actors)) in grouped.into_iter().enumerate() {
         actors.sort();
         actors.dedup();

@@ -110,11 +110,10 @@ attempt is exhausted, inspect and either retry or explicitly skip its job.
 
 ## Reaction summaries
 
-The bridge renders reactions as one reply beneath the mapped message, for
-example `Reactions from Armada: 👍 Alice`. It edits that reply as the source
-reaction set changes and deletes it when the set becomes empty. In Armada, the
-reverse direction uses the shorter `Reactions: …`. These are bridge-authored text
-summaries, not native destination reactions.
+The bridge renders reactions as one text reply beneath the mapped message, for
+example `Reactions: 👍 Alice` in Telegram and Armada.
+It edits the reply as the source reaction set changes and deletes it when the
+set becomes empty.
 
 Promote the Telegram bot to group administrator before relying on reactions;
 Telegram only delivers per-message reaction updates to administrator bots. The

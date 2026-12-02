@@ -1728,7 +1728,7 @@ async fn reaction_snapshots_create_edit_and_remove_one_attributed_summary_reply(
         (
             route_id(),
             format!("telegram:{CHAT_ID}:1"),
-            "Reactions from Armada: ❤️ Bob · 👍 Alice".to_owned(),
+            "Reactions: ❤️ Bob · 👍 Alice".to_owned(),
         )
     );
 
@@ -1749,7 +1749,7 @@ async fn reaction_snapshots_create_edit_and_remove_one_attributed_summary_reply(
         (
             route_id(),
             format!("telegram:{CHAT_ID}:2"),
-            "Reactions from Armada: 🔥 Alice".to_owned(),
+            "Reactions: 🔥 Alice".to_owned(),
         )
     );
 
@@ -1933,10 +1933,7 @@ async fn armada_reactions_are_reconciled_after_downtime_once_message_links_exist
         .dispatch_pending()
         .await
         .expect("summary dispatches");
-    assert_eq!(
-        restarted.telegram().replies()[0].2,
-        "Reactions from Armada: 👍 Bob"
-    );
+    assert_eq!(restarted.telegram().replies()[0].2, "Reactions: 👍 Bob");
 }
 
 #[tokio::test]
